@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AWS Cloud Services</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #07111f;
+            color: #f5f7fa;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: rgba(7, 17, 31, 0.96);
+            border-bottom: 1px solid #1d334d;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff9900;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #d9e2ec;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #ff9900;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            padding: 80px 8%;
+            background:
+                radial-gradient(circle at 80% 30%, rgba(255,153,0,0.16), transparent 30%),
+                linear-gradient(135deg, #07111f, #0b1d31);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 7px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ff9900;
+            border-radius: 30px;
+            color: #ff9900;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 72px);
+            line-height: 1.05;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #ff9900;
+        }
+
+        .hero p {
+            color: #aebdce;
+            font-size: 18px;
+            max-width: 600px;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 7px;
+            background: #ff9900;
+            color: #07111f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,153,0,0.25);
+        }
+
+        /* Cloud Illustration */
+        .cloud-area {
+            width: 380px;
+            height: 300px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cloud {
+            width: 240px;
+            height: 90px;
+            background: #dce8f5;
+            border-radius: 80px;
+            position: relative;
+            box-shadow: 0 0 60px rgba(255,255,255,0.15);
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: "";
+            position: absolute;
+            background: #dce8f5;
+            border-radius: 50%;
+        }
+
+        .cloud::before {
+            width: 105px;
+            height: 105px;
+            left: 35px;
+            top: -55px;
+        }
+
+        .cloud::after {
+            width: 135px;
+            height: 135px;
+            right: 30px;
+            top: -75px;
+        }
+
+        .cloud-text {
+            position: absolute;
+            z-index: 2;
+            color: #07111f;
+            font-weight: bold;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+
+        /* Sections */
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #93a7ba;
+        }
+
+        /* Services */
+        .services {
+            background: #091827;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            padding: 28px;
+            min-height: 220px;
+            background: #0e2237;
+            border: 1px solid #1c3853;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff9900;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .service-icon {
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #9eb0c2;
+            font-size: 14px;
+        }
+
+        /* Architecture */
+        .architecture {
+            background: #07111f;
+        }
+
+        .architecture-box {
+            max-width: 850px;
+            margin: auto;
+            padding: 45px;
+            text-align: center;
+            background: #0e2237;
+            border: 1px solid #1c3853;
+            border-radius: 15px;
+        }
+
+        .flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .flow-item {
+            padding: 18px 25px;
+            background: #122b45;
+            border: 1px solid #2a4967;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .arrow {
+            color: #ff9900;
+            font-size: 25px;
+        }
+
+        .architecture-box p {
+            margin-top: 30px;
+            color: #9eb0c2;
+        }
+
+        /* Project */
+        .project {
+            background: #091827;
+        }
+
+        .project-content {
+            max-width: 900px;
+            margin: auto;
+            padding: 40px;
+            background: #0e2237;
+            border-radius: 15px;
+            border: 1px solid #1c3853;
+        }
+
+        .project-content h3 {
+            color: #ff9900;
+            margin-bottom: 15px;
+        }
+
+        .project-content p {
+            color: #aebdce;
+            margin-bottom: 25px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .feature {
+            padding: 15px;
+            background: #122b45;
+            border-radius: 7px;
+            color: #dce5ee;
+        }
+
+        /* Footer */
+        footer {
+            padding: 35px 8%;
+            text-align: center;
+            background: #050c15;
+            border-top: 1px solid #1c334b;
+        }
+
+        footer p {
+            color: #8295a8;
+            font-size: 14px;
+        }
+
+        footer strong {
+            color: #ff9900;
+        }
+
+        /* Mobile */
+        @media (max-width: 1000px) {
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                padding: 15px 5%;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            section {
+                padding: 65px 5%;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .cloud-area {
+                transform: scale(0.8);
+            }
+
+            .architecture-box,
+            .project-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">AWS CLOUD</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#project">Project</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="tag">CLOUD COMPUTING</div>
+
+            <h1>
+                AWS <span>Cloud</span><br>
+                Services
+            </h1>
+
+            <p>
+                Explore the core AWS services used to build secure,
+                scalable, reliable, and highly available cloud solutions.
+            </p>
+
+            <a href="#services" class="btn">
+                Explore AWS Services
+            </a>
+
+        </div>
+
+        <div class="cloud-area">
+            <div class="cloud">
+                <div class="cloud-text">AWS</div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Services -->
+    <section class="services" id="services">
+
+        <div class="section-title">
+            <h2>AWS Services</h2>
+            <p>Core services used to build modern cloud solutions.</p>
+        </div>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <div class="service-icon">🖥️</div>
+                <h3>Amazon EC2</h3>
+                <p>
+                    Resizable virtual servers used to run applications
+                    and workloads in the AWS cloud.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🗄️</div>
+                <h3>Amazon S3</h3>
+                <p>
+                    Durable object storage for websites, files,
+                    backups, and application data.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔐</div>
+                <h3>AWS IAM</h3>
+                <p>
+                    Manages users, roles, permissions, and secure access
+                    to AWS resources.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Amazon VPC</h3>
+                <p>
+                    Provides an isolated virtual network for securely
+                    running AWS resources.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🛢️</div>
+                <h3>Amazon RDS</h3>
+                <p>
+                    Managed relational databases designed for
+                    scalable and highly available applications.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>Amazon CloudFront</h3>
+                <p>
+                    Global content delivery network that delivers
+                    web content with low latency.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⚖️</div>
+                <h3>Elastic Load Balancing</h3>
+                <p>
+                    Distributes incoming traffic across multiple
+                    targets to improve availability.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📈</div>
+                <h3>Auto Scaling</h3>
+                <p>
+                    Automatically adjusts computing capacity based
+                    on application demand.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Architecture -->
+    <section class="architecture" id="architecture">
+
+        <div class="section-title">
+            <h2>Project Architecture</h2>
+            <p>How this website is designed to be delivered.</p>
+        </div>
+
+        <div class="architecture-box">
+
+            <h3>Website Request Flow</h3>
+
+            <div class="flow">
+
+                <div class="flow-item">👤 User</div>
+
+                <div class="arrow">→</div>
+
+                <div class="flow-item">⚡ CloudFront</div>
+
+                <div class="arrow">→</div>
+
+                <div class="flow-item">🗄️ S3 Bucket</div>
+
+                <div class="arrow">→</div>
+
+                <div class="flow-item">🌐 Website</div>
+
+            </div>
+
+            <p>
+                Website files are stored in Amazon S3 and can be delivered
+                through CloudFront. Terraform is used to provision and
+                manage the infrastructure.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Project -->
+    <section class="project" id="project">
+
+        <div class="section-title">
+            <h2>About This Project</h2>
+            <p>Infrastructure as Code using Terraform and AWS.</p>
+        </div>
+
+        <div class="project-content">
+
+            <h3>AWS Static Website Deployment using Terraform</h3>
+
+            <p>
+                This project demonstrates how Terraform can be used as
+                Infrastructure as Code to provision AWS resources and
+                deploy a static website.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    ✓ Infrastructure as Code using Terraform
+                </div>
+
+                <div class="feature">
+                    ✓ Amazon S3 static website hosting
+                </div>
+
+                <div class="feature">
+                    ✓ Terraform-managed website files
+                </div>
+
+                <div class="feature">
+                    ✓ AWS IAM access configuration
+                </div>
+
+                <div class="feature">
+                    ✓ CloudFront CDN integration
+                </div>
+
+                <div class="feature">
+                    ✓ AWS deployment workflow
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            AWS Cloud Services |
+            <strong>Deployed using Terraform & AWS</strong>
+        </p>
+
+    </footer>
+
+</body>
+</html>
+
